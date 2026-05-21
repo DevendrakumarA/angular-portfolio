@@ -1,0 +1,11 @@
+<div class="techstack">
+  <h2>My Techstack</h2>
+  <div class="tech-orbit" aria-label="Technology stack">
+    @for (technology of technologies; track technology.name) {
+      <div class="tech-pill">
+        <img [src]="technology.image" [alt]="technology.name" />
+        <span>{{ technology.name }}</span>
+      </div>
+    }
+  </div>
+</div>

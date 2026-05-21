@@ -1,0 +1,70 @@
+<div class="work-section" id="work">
+  <div class="work-container section-container">
+    <h2>My <span>Work</span></h2>
+
+    <div class="carousel-wrapper">
+      <button
+        class="carousel-arrow carousel-arrow-left"
+        type="button"
+        (click)="goToPrev()"
+        aria-label="Previous project"
+        data-cursor="disable"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.42-1.41L7.83 13H20v-2z" />
+        </svg>
+      </button>
+      <button
+        class="carousel-arrow carousel-arrow-right"
+        type="button"
+        (click)="goToNext()"
+        aria-label="Next project"
+        data-cursor="disable"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 4l-1.42 1.41L16.17 11H4v2h12.17l-5.59 5.59L12 20l8-8-8-8z" />
+        </svg>
+      </button>
+
+      <div class="carousel-track-container">
+        <div class="carousel-track" [style.transform]="'translateX(-' + currentIndex * 100 + '%)'">
+          @for (project of projects; track project.title; let index = $index) {
+            <div class="carousel-slide">
+              <div class="carousel-content">
+                <div class="carousel-info">
+                  <div class="carousel-number">
+                    <h3>0{{ index + 1 }}</h3>
+                  </div>
+                  <div class="carousel-details">
+                    <h4>{{ project.title }}</h4>
+                    <p class="carousel-category">{{ project.category }}</p>
+                    <div class="carousel-tools">
+                      <span class="tools-label">Tools & Features</span>
+                      <p>{{ project.tools }}</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="carousel-image-wrapper">
+                  <img class="work-image" [src]="project.image" [alt]="project.title" />
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="carousel-dots">
+        @for (project of projects; track project.title; let index = $index) {
+          <button
+            type="button"
+            class="carousel-dot"
+            [class.carousel-dot-active]="index === currentIndex"
+            (click)="goToSlide(index)"
+            [attr.aria-label]="'Go to project ' + (index + 1)"
+            data-cursor="disable"
+          ></button>
+        }
+      </div>
+    </div>
+  </div>
+</div>
